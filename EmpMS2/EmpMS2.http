@@ -1,0 +1,6 @@
+@EmpMS2_HostAddress = http://localhost:5067
+
+GET {{EmpMS2_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
