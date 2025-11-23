@@ -14,6 +14,9 @@ namespace Emp.Repository.IRepository
         Task<TblEmployee> AddEmployee(TblEmployee tblEmployee);
 
         Task<TblEmployee> GetEmail(string email);
-        Task<TblEmployee> GetEmployeeByIDAsync(int Id);   
+        Task<TblEmployee> GetEmployeeByIDAsync(int Id);
+        Task<bool> UpdateEmployee( TblEmployee tblEmployee);
+        Task<TblEmployee> GetEmployeeByRefreshToken(string refreshToken);
+
     }
 }

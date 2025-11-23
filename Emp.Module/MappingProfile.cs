@@ -15,6 +15,8 @@ namespace Emp.Module
         {
             CreateMap<TblEmployee, GetEmployeeDto>().ReverseMap();
             CreateMap<TblEmployee, LoginEmployeeDto>().ReverseMap();
+            CreateMap<TblEmployee, UpdateDto>().ReverseMap();
+            CreateMap<TblDepartment, GetDepartmentDto>().ReverseMap();
         }
     }
 }

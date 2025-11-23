@@ -20,5 +20,16 @@ namespace Emp.API.Controllers
         {
             return Ok(await _employeeService.LoginUser(loginDto));
         }
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken([FromBody] TokenRequest request)
+        {
+            var result = await _employeeService.RefreshAccessToken(request.RefreshToken);
+
+            if (result.StatusCode != 200)
+                return Unauthorized(result.Message);
+
+            return Ok(result.Data);
+        }
+
     }
 }

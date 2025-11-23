@@ -33,9 +33,12 @@ namespace Emp.Module.DataModel
         public string? Password { get; set; }
 
         public DateTime Lastlogin { get; set; } 
+        public string? RefreshToken { get; set; }
+        public DateTime? RefreshTokenExpiryTime{get;set;}
 
         public virtual TblDepartment Department { get; set; } = null!;
 
         public virtual TblGender Gender { get; set; } = null!;
+        
     }
 }

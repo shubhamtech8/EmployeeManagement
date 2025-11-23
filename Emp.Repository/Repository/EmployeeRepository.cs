@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Emp.Repository.Context;
 using Microsoft.EntityFrameworkCore;
 using Emp.Module.ViewModel;
+using Microsoft.AspNetCore.Http.HttpResults;
 namespace Emp.Repository.Repository
 {
     public class EmployeeRepository : IEmployeeRepository
@@ -38,5 +39,15 @@ namespace Emp.Repository.Repository
         {
             return await _context.TblEmployee.FindAsync(id);
         }
+        public async Task<bool> UpdateEmployee( TblEmployee tblEmployee)
+        {
+            return _context.SaveChanges() > 0;
+        }
+        public async Task<TblEmployee> GetEmployeeByRefreshToken(string refreshToken)
+        {
+            return await _context.TblEmployee
+                .FirstOrDefaultAsync(e => e.RefreshToken == refreshToken);
+        }
+
     }
 }

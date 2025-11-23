@@ -19,5 +19,6 @@ namespace Emp.Module.ViewModel
         public DateOnly HireDate { get; set; }
 
         public int DepartmentID { get; set; }
+        public string Email { get; set; }
     }
 }
